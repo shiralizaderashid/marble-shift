@@ -1,0 +1,8 @@
+.replay-controls{position:fixed;inset:auto 0 max(4%,env(safe-area-inset-bottom)) 0;margin:auto;box-sizing:border-box;width:min(94vw,720px);max-width:none;border:1px solid #8faecc;border-radius:22px;background:linear-gradient(165deg,#16416b,#07182b);padding:10px;box-shadow:0 3px 0 2px #061226,0 15px 32px #06122655;color:#fff}
+.replay-controls::backdrop{background:transparent}
+.replay-controls div{display:flex;gap:8px;align-items:center}
+.replay-controls button,.replay-controls output{color:#fff;font:800 17px system-ui;font-variant-numeric:tabular-nums;text-align:center}
+.replay-controls button{height:44px;min-width:44px;border:1px solid #5481a9;background:linear-gradient(#284e7f,#143354);border-radius:13px;cursor:pointer}
+.replay-controls button:first-child{background:linear-gradient(#ffdc69,#fc9a17);color:#172538}
+.replay-controls input{accent-color:#6bfafc;flex:1;min-width:30px}
+@media(max-width:490px){.replay-controls output{display:none}.replay-controls div{gap:3px}.replay-controls button{min-width:37px}}

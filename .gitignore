@@ -1,0 +1,5 @@
+node_modules/
+dist/
+marble-shift/
+.DS_Store
+Thumbs.db

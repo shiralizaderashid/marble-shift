@@ -1,0 +1,156 @@
+/* The arena has a single moving foreground. The three seats are anchored
+   to the centres of the painted metal discs at all viewport sizes. */
+#ui .ms-arena {
+  position:absolute;inset:0;z-index:8;isolation:isolate;overflow:hidden;
+  pointer-events:auto;background:#061143;color:#fff;text-align:center;
+  --floor:11%;--size:min(95vw,100vh);
+}
+#ui .ms-panels:has(.ms-arena) .ms-card-finish {visibility:hidden}
+#ui .ms-stadium {
+  position:absolute;inset:0;background:linear-gradient(transparent 72%,#050e322b 89%,#010725b5),
+    url(../../assets/gallery/arena.webp) center center/100% 100% no-repeat;
+}
+#ui .ms-lights {position:absolute;inset:0;pointer-events:none}
+#ui .ms-lights i {
+  position:absolute;bottom:18%;height:100%;width:26%;left:8%;
+  background:linear-gradient(transparent 4%,#a3d5ff26 50%,#fff9e688);
+  clip-path:polygon(0 0,100% 0,52% 100%,48% 100%);transform-origin:50% 100%;rotate:19deg;
+}
+#ui .ms-lights i+i {left:66%;rotate:-19deg}
+#ui .ms-arena header {
+  position:absolute;top:4%;width:100%;text-align:center;line-height:1;
+  font-weight:900;text-transform:uppercase;font-style:italic;filter:drop-shadow(0 .24em .16em #02092fc7)
+}
+#ui .ms-arena header div {
+  display:flex;align-items:center;justify-content:center;gap:.75em;
+  font-size:clamp(11px,min(4vw,2.85vh),42px);letter-spacing:.12em;color:#fff2c0;
+}
+#ui .ms-arena header .ms-icon {color:#ffc75b}
+#ui .ms-arena header .ms-icon:last-child {transform:scaleX(-1)}
+#ui .ms-arena h1 {
+  display:inline-block;margin:.015em 0 0;padding:0 .15em .07em;
+  font:italic 950 min(11.3vw,8.6vh)/1.13 Shift,sans-serif;
+  background:linear-gradient(#fffdee 14%,#ffec84 46%,#ffbb30 51%,#fff5c2 94%);
+  color:transparent;background-clip:text;filter:drop-shadow(0 .047em #a55005) drop-shadow(0 .065em #000829);
+}
+#ui .ms-dais {
+  position:absolute;bottom:var(--floor);left:50%;translate:-50% 0;
+  width:var(--size);aspect-ratio:3/1;
+}
+#ui .ms-dais:before {
+  content:'';position:absolute;bottom:-13%;width:114%;left:-7%;height:54%;
+  background:radial-gradient(ellipse closest-side,#000618 45%,#00103da3 69%,transparent)
+}
+#ui .ms-dais .ms-rostrum {position:absolute;width:100%;inset:0;height:100%}
+#ui .ms-champion-light {
+  position:absolute;left:50%;top:-27%;width:77%;aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(closest-side,#ffd766e3 19%,#f9a63884 39%,#ffba5d19 62%,transparent)
+}
+#ui .ms-champion-light:after {
+  content:'';position:absolute;inset:0;
+  background:repeating-conic-gradient(#ffe48b6b 0deg,transparent 6deg 13deg,#fff3e676 14deg,transparent 18deg 31deg);
+  mask-image:radial-gradient(closest-side,#000 17%,transparent);
+}
+#ui .ms-finalist {
+  --metal:#ffdc70;
+  position:absolute;left:50%;bottom:88.6%;width:29.6%;aspect-ratio:1;translate:-50% 6.25%;
+}
+#ui .ms-finalist[data-place="2"] {left:18.7%;bottom:69%;width:24.3%;--metal:#d6eeff}
+#ui .ms-finalist[data-place="3"] {left:81.5%;bottom:58.4%;width:24.3%;--metal:#ffae77}
+#ui .ms-cup-ball, #ui .ms-cup-ball canvas {width:100%;height:100%;display:block}
+#ui .ms-cup-ball canvas {
+  transform:scaleY(-1);background:center/87% no-repeat;
+  filter:contrast(1.09) saturate(1.25) drop-shadow(0 .08em .1em #02091c9e);
+}
+#ui .ms-place-shadow {position:absolute;bottom:-1.5%;width:86%;left:7%;height:15%;background:radial-gradient(ellipse closest-side,#01051c 10%,#000929ed 34%,transparent)}
+#ui .ms-nameplate {
+  position:absolute;left:50%;bottom:96%;translate:-50% 0;
+  font:italic 900 clamp(11px, calc(var(--size)*.031),57px)/1.14 Shift,sans-serif;
+  text-shadow:0 .11em .08em #080d3a;text-transform:uppercase;white-space:nowrap;
+}
+#ui .ms-nameplate b {
+  display:block;position:relative;padding:.21em .77em .25em;
+  background:linear-gradient(180deg,#294779,#0a1431 66%);
+  color:var(--metal);font-weight:900;border:1px solid var(--metal);
+  border-radius:.28em;transform:skew(-5deg);
+  box-shadow:0 .13em 0 #050d37,0 .25em .65em #06072066,inset 0 .1em #fffbce33;
+}
+#ui .ms-finalist[data-place="1"] .ms-nameplate {font-size:clamp(13px,calc(var(--size)*.036),64px)}
+#ui .ms-nameplate[data-player] b {background:linear-gradient(#078998,#003c65);color:white;border-color:#89ffff}
+#ui .ms-nameplate > span {
+  position:absolute;bottom:98%;left:50%;translate:-50% 0;
+  background:#7bfff5;color:#03254b;padding:.2em .68em .22em;font-size:max(10px,.7em);
+  border-radius:.34em .34em 0 0;text-shadow:none;letter-spacing:.025em;
+}
+#ui .ms-arena .ms-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ui .ms-paper {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ui .ms-podium-next {
+  position:absolute;right:var(--right);bottom:max(2.8vh,env(safe-area-inset-bottom));
+  color:#f4fcff;display:flex;align-items:center;justify-content:center;gap:.28em;
+  min-height:44px;padding:.67em 1.1em;font-style:italic;font-weight:850;text-transform:uppercase;
+  background:#071337d9;border:1px solid #a3d2ffad;border-radius:2em;
+  box-shadow:0 .15em 0 #02082e;overflow:hidden
+}
+#ui .ms-podium-next .ms-icon {width:1em;color:var(--ice)}
+#ui:not(.ms-calm) .ms-podium-next:after {
+  content:'';position:absolute;bottom:0;left:0;height:.16em;width:100%;background:var(--ice);
+  transform-origin:left;animation:arena-clock var(--duration) linear both
+}
+#ui .ms-placement {display:none}
+@media(max-aspect-ratio:1/1) {
+  #ui .ms-arena {--floor:clamp(15vh,calc(57vh - 54vw),32vh)}
+  #ui .ms-arena header {top:clamp(3vh,calc(45vh - 52vw),19vh)}
+  #ui .ms-stadium {
+    inset:0 0 auto;height:calc((98vh - var(--floor))*1.515);
+    background:linear-gradient(transparent 66%,#010725cd),url(../../assets/gallery/arena-tall.webp) center/100% 100% no-repeat
+  }
+  #ui .ms-lights {bottom:calc(var(--floor) + 2vw)}
+  #ui .ms-podium-next {right:50%;translate:50% 0;bottom:max(4vh,env(safe-area-inset-bottom))}
+}
+@media(max-aspect-ratio:2/3) {
+  #ui .ms-nameplate {font-size:3.9vw}
+  #ui .ms-nameplate b {padding-inline:.46em}
+  #ui .ms-finalist[data-place="1"] .ms-nameplate {font-size:4.5vw}
+  #ui .ms-placement {
+    position:absolute;bottom:calc(var(--floor)*.55);width:100%;display:flex;
+    justify-content:center;align-items:center;gap:.45em;
+    font:italic 850 min(5vw,3vh)/1.2 Shift,sans-serif;text-transform:uppercase;
+    color:#fff;text-shadow:0 .14em .12em #020723
+  }
+  #ui .ms-placement b {font-size:1.3em;color:#ffdc70}
+  #ui .ms-placement .ms-icon {color:var(--ice);margin-left:.45em}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  #ui .ms-arena {--size:min(88vw,95vh);--floor:9%}
+  #ui .ms-nameplate {font-size:clamp(10px,3.1vh,15px)}
+  #ui .ms-podium-next {font-size:12px;right:2%;bottom:3%;padding:.42em .65em}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:163/100) and (max-height:650px) {
+  #ui .ms-arena {--floor:max(14vh,61px);--size:min(88vw,90vh)}
+  #ui .ms-arena .ms-podium-next {bottom:2%;font-size:13px;padding:.4em 1em}
+}
+#ui:not(.ms-calm) .ms-arena {animation:ms-in .4s both}
+#ui:not(.ms-calm) .ms-arena.ms-leaving {animation:ms-out var(--exit) both}
+#ui:not(.ms-calm) .ms-arena header {animation:ms-title .46s .04s both}
+#ui:not(.ms-calm) .ms-lights i {animation:arena-sweep 2.5s ease-in-out alternate infinite}
+#ui:not(.ms-calm) .ms-lights i+i {animation-direction:alternate-reverse}
+#ui:not(.ms-calm) .ms-champion-light {animation:arena-gold 1.22s .76s both}
+#ui:not(.ms-calm) .ms-champion-light:after {animation:arena-rays 6s linear both}
+#ui:not(.ms-calm) .ms-dais {animation:arena-podium .46s both}
+#ui:not(.ms-calm) .ms-cup-ball {animation:arena-land .65s var(--enter) both}
+#ui:not(.ms-calm) .ms-nameplate {animation:ms-title .31s calc(var(--enter) + .24s) both}
+#ui:not(.ms-calm) .ms-place-shadow {animation:ms-in .17s calc(var(--enter) + .12s) both}
+@keyframes arena-land {
+  0% {transform:translateY(-39%);opacity:0;animation-timing-function:ease-in}
+  21% {opacity:1}
+  34% {transform:translateY(0);animation-timing-function:ease-out}
+  55% {transform:translateY(-10%);animation-timing-function:ease-in}
+  76% {transform:translateY(0);animation-timing-function:ease-out}
+  87% {transform:translateY(-2.3%);animation-timing-function:ease-in}
+  to {transform:none;opacity:1}
+}
+@keyframes arena-sweep {from{transform:rotate(-15deg)}to{transform:rotate(17deg)}}
+@keyframes arena-clock {to{transform:scaleX(0)}}
+@keyframes arena-podium {from{opacity:0;transform:translateY(17%)}to{opacity:1;transform:none}}
+@keyframes arena-gold {0%{opacity:0;scale:.52}25%{opacity:1;scale:1.24}100%{opacity:.81;scale:1}}
+@keyframes arena-rays {to{rotate:65deg}}

@@ -1,0 +1,360 @@
+#ui .ms-hud {
+  --rank: max(44px, var(--u) * 63);
+  --progress: min(32vw, 350 * var(--u));
+  font-weight: 800;
+  font-style: italic;
+}
+#ui .ms-plate, #ui .ms-clock, #ui .ms-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  gap: .41em;
+  color: var(--white);
+  border: 1px solid #5a7495b0;
+  background: linear-gradient(163deg,#193458f2,#06162aef);
+  border-radius: max(8px, 11 * var(--u));
+  box-shadow: 0 3px 0 #0209197a, inset 0 1px 0 #f6fdff26;
+  text-shadow: 0 1px 2px #07132980;
+}
+#ui .ms-rank {
+  top: var(--top);
+  left: var(--left);
+  height: var(--rank);
+  width: max(91px, 126 * var(--u));
+  border-bottom: 3px solid var(--gold);
+  transform: skew(-6deg);
+}
+#ui .ms-rank strong { font-size: max(27px, 40 * var(--u)); font-weight: 900 }
+#ui .ms-rank > span { color: var(--gold); font-size: 1.09em }
+#ui .ms-clock {
+  top: calc(var(--top) + var(--rank) + .45em);
+  left: var(--left);
+  padding: .29em .62em;
+  font-size: max(13px, 16 * var(--u));
+  font-weight: 730;
+  background: #051731df;
+}
+#ui .ms-clock .ms-icon { color: var(--ice); width: 1.04em; height: 1.04em }
+#ui .ms-hud[data-arrival] > :not(.ms-rank, .ms-clock) {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .21s, visibility 0s .21s;
+}
+#ui .ms-hud[data-arrival] .ms-rank { border-color: var(--gold); box-shadow: 0 3px 0 #211838aa, inset 0 -2px #ffc034 }
+#ui .ms-sector {
+  top: var(--top);
+  left: 50%;
+  translate: -50% 0;
+  width: var(--progress);
+  flex-direction: column;
+  gap: .48em;
+  padding: .54em .95em .71em;
+}
+#ui .ms-stage { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: .47em }
+#ui .ms-stage strong { font-size: 1.08em; font-weight: 850; text-transform: uppercase }
+#ui .ms-stage b, #ui .ms-stage small { color: var(--gold); font-weight: 800; white-space: nowrap }
+#ui .ms-stage small { font-size: .87em; color: var(--faint) }
+#ui .ms-track {
+  display: block;
+  width: 100%;
+  height: max(5px, 6 * var(--u));
+  position: relative;
+  background: #425677;
+  border-radius: .25em;
+  overflow: hidden;
+}
+#ui .ms-track > span { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(to right, #00c4ff, #72fbff) }
+#ui .ms-track i { width: 3px; position: absolute; left: 25%; top: 0; bottom: 0; background: #101a30 }
+#ui .ms-track i:nth-of-type(2) { left: 50% }
+#ui .ms-track i:nth-of-type(3) { left: 75% }
+#ui .ms-speed {
+  bottom: var(--bottom);
+  left: var(--left);
+  padding: .5em .95em;
+  min-width: max(107px, 146 * var(--u));
+  gap: .36em;
+  transform: skew(-5deg);
+}
+#ui .ms-speed > strong { font-weight: 900; font-size: 1.58em }
+#ui .ms-speed > span { color: var(--faint); font-size: .79em }
+#ui .ms-speed > .ms-icon { color: var(--ice) }
+#ui .ms-boost {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: .03em;
+  padding: .25em .5em;
+  border-radius: .37em;
+  color: #071733;
+  background: var(--ice);
+  font-size: .91em;
+  text-transform: uppercase;
+  text-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: .32em;
+  opacity: 0;
+  transition: opacity var(--fade);
+}
+#ui [data-boosting] .ms-speed { border-color: var(--ice); box-shadow: 0 0 1em #0092ff80 }
+#ui [data-boosting] .ms-boost { opacity: 1 }
+#ui .ms-button.ms-jump {
+  position: absolute;
+  bottom: var(--bottom);
+  right: var(--right);
+  width: max(59px, 78 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--ice);
+  padding: 0;
+  color: white;
+  background: linear-gradient(162deg, #0eabc2eb, #016abaec);
+  box-shadow: 0 0 0 3px #062446ab, 0 4px 0 3px #062446ae, inset 0 2px .3em #a3edff70;
+}
+#ui .ms-jump .ms-icon { width: 52%; height: 52% }
+#ui .ms-signal, #ui .ms-hint {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 90ms;
+  white-space: nowrap;
+}
+#ui .ms-signal {
+  font-size: clamp(60px, min(11vw, 14vh), 145px);
+  font-style: italic;
+  font-weight: 900;
+  top: 41%;
+  color: #fff;
+  filter: drop-shadow(0 .06em 0 #072449) drop-shadow(0 0 .09em #02336c);
+  paint-order: stroke fill;
+  -webkit-text-stroke: .055em #205188;
+}
+#ui .ms-signal.ms-on, #ui .ms-hint.ms-on { opacity: 1 }
+#ui .ms-hint {
+  bottom: var(--bottom);
+  translate: -50% 0;
+  padding: .61em 1.12em;
+  text-transform: none;
+  background: #051733f0;
+  font-size: max(14px, 18 * var(--u));
+  font-style: normal;
+  font-weight: 700;
+  border-color: var(--ice);
+}
+#ui .ms-hint .ms-icon { color: var(--ice) }
+#ui .ms-hint.ms-now { color: var(--ink); border-color: #fff9b2; background: var(--gold); text-shadow: none }
+#ui .ms-hint.ms-now .ms-icon { color: var(--ink) }
+@media (max-width: 730px), (max-aspect-ratio: 6/5) {
+  #ui .ms-sector { top: calc(var(--top) + var(--square) + .6em); width: min(48vw, 250px); font-size: min(3.35vw, 17px) }
+  #ui .ms-rank { --rank: var(--square) }
+  #ui .ms-clock { top: calc(var(--top) + var(--square) + .65em) }
+  #ui .ms-speed { min-width: 0; padding: .43em .74em }
+  #ui .ms-hint { bottom: calc(var(--bottom) + var(--square) + 22px) }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  #ui .ms-sector { top: calc(var(--top) + var(--square) + .61em); left: auto; right: var(--right); translate: none;
+    width: clamp(160px, 52vw, 240px); font-size: 13px; flex-direction: row; gap: .53em; padding: .42em .76em }
+  #ui .ms-stage { width: auto }
+  #ui .ms-stage strong { font-size: 1em }
+  #ui .ms-stage b { display: none }
+  #ui .ms-track { width: auto; flex: 1 }
+  #ui .ms-hint { bottom: calc(var(--bottom) + 69px) }
+}
+@media (orientation: landscape) and (max-width: 730px) {
+  #ui .ms-sector { top: var(--top); width: 32vw; font-size: 13px; left: 45% }
+  #ui .ms-hint { bottom: var(--bottom); font-size: 13px }
+}
+@media (max-width: 540px) and (orientation: landscape) {
+  #ui .ms-sector { top: calc(var(--top) + var(--square) + .6em); left: 56% }
+  #ui .ms-hint { bottom: calc(var(--bottom) + 73px) }
+}
+#ui .ms-gain, #ui .ms-clean {
+  position: absolute;
+  opacity: 0;
+  background: #0b253eef;
+  border: 1px solid #55eeffba;
+  color: var(--ice);
+  border-radius: .5em;
+  padding: .26em .54em;
+  font-weight: 850;
+  box-shadow: 0 2px 4px #051a3666;
+  transition: opacity var(--fade);
+}
+#ui .ms-gain {
+  top: var(--top);
+  left: calc(var(--left) + max(91px, 126 * var(--u)) + .59em);
+  display: flex;
+  align-items: center;
+  height: max(33px, 43 * var(--u));
+}
+#ui .ms-gain b { font-size: 1.05em }
+#ui .ms-clean {
+  left: 50%;
+  top: calc(var(--top) + max(56px, 70 * var(--u)));
+  translate: -50% 0;
+  padding: .44em 1em;
+  font-size: max(15px, var(--u) * 20);
+  white-space: nowrap;
+}
+#ui .ms-gain.ms-on, #ui .ms-clean.ms-on { opacity: 1 }
+@media (max-aspect-ratio: 6/5) {
+  #ui .ms-clean { top: calc(var(--top) + var(--square) + 67px) }
+}
+@media (max-height: 460px) {
+  #ui .ms-clean { top: auto; bottom: var(--bottom) }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  #ui .ms-gain { font-size: 13px; top: calc(var(--top) + 4px) }
+}
+@media (max-width: 355px) {
+  #ui .ms-gain { left: calc(var(--left) + 95px); gap: 0; font-size: 12px; padding: .23em .33em }
+}
+@media (min-width: 540px) and (max-width: 647px) and (orientation: landscape) {
+  #ui .ms-gain { font-size: 12px; padding: .23em .33em }
+}
+#ui .ms-gap {
+  position: absolute;
+  top: calc(var(--top) + var(--rank) + max(41px, 48 * var(--u)));
+  left: var(--left);
+  display: flex;
+  align-items: center;
+  background: #06172ce8;
+  border: 1px solid #7797af99;
+  border-radius: .71em;
+  padding: .13em .56em .13em .21em;
+  font-size: max(14px, 17 * var(--u));
+  gap: .25em;
+  white-space: nowrap;
+}
+#ui .ms-gap img { width: 1.74em; height: 1.74em }
+#ui .ms-gap b { font-weight: 750; color: #e9faff }
+@media (max-width: 730px), (max-aspect-ratio: 6/5) {
+  #ui .ms-gap { top: calc(var(--top) + var(--square) + 39px) }
+}
+@media (max-height: 450px) {
+  #ui .ms-gap { font-size: 13px; top: calc(var(--top) + var(--square) + 36px) }
+}
+/* End of hud.css */
+/* Silicone pedals remain independent of the drag surface and can be mirrored. */
+#ui .ms-pedals {
+  --size: max(60px, 78 * var(--u));
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  right: max(var(--right), var(--margin));
+  bottom: max(var(--bottom), var(--margin));
+}
+#ui [data-large] .ms-pedals { --size: max(76px, 103 * var(--u)) }
+#ui [data-left] .ms-pedals { left: max(var(--left),var(--margin)); right: auto }
+#ui [data-touch][data-left] .ms-speed { right: var(--right); left: auto }
+#ui [data-touch][data-left] .ms-boost { left: auto; right: 0 }
+#ui .ms-pedals .ms-jump { position: static; width: var(--size) }
+#ui .ms-button.ms-brake {
+  border-radius: 50%;
+  border-color: #ffbc8d;
+  background: linear-gradient(150deg,#bb4841e8,#91294aec);
+  width: calc(var(--size) * .78);
+  min-height: 44px;
+  padding: 0;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 3px #061b3bbd,0 4px 0 3px #061733bf,inset 0 2px .3em #f5d5a775;
+}
+#ui .ms-brake .ms-icon { width: 60%; height: 60% }
+#ui [data-launch] .ms-jump { background: var(--gold); color: var(--ink); border-color: #fff4aa }
+#ui [data-launch] .ms-signal { color: #ffdc55 }
+#ui [data-alone] .ms-rank strong { font-size: max(22px,30 * var(--u)) }
+#ui .ms-track { overflow: visible }
+#ui .ms-leader, #ui .ms-nearest { position: absolute; translate: -50% 0 }
+#ui .ms-leader { top: -.57em; border-top: .56em solid var(--gold); border-inline: .37em solid transparent }
+#ui .ms-nearest { top: calc(100% - 1px); width: .43em; height: .43em; background: #fff; rotate: 45deg }
+#ui [data-single] :is(.ms-track i, .ms-stage b) { display: none }
+#ui .ms-gap i { color: var(--gold) }
+#ui .ms-speed > strong { transition: color .48s }
+#ui [data-boosting] .ms-speed > strong { color: var(--ice); transition-duration: 80ms }
+#ui [data-recovery] .ms-speed {
+  border-color: #ffaf75;
+  background: linear-gradient(to right, #132847ee var(--grip), #892933e8 var(--grip));
+}
+#ui [data-recovery] .ms-speed > .ms-icon { color: #ffb573 }
+#ui .ms-flags {
+  position: absolute;
+  display: grid;
+  justify-items: end;
+  top: calc(var(--top) + var(--square) + .73em);
+  right: var(--right);
+  gap: .45em;
+  font-size: max(13px, var(--u) * 15);
+}
+#ui .ms-flags > div {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  line-height: 1.2;
+  padding: .38em .66em;
+  border-radius: .55em;
+  background: #071931eb;
+  border: 1px solid #7499bb9c;
+  color: #f2faff;
+}
+#ui .ms-flags .ms-icon, #ui .ms-flags .ms-split { color: var(--ice) }
+#ui .ms-flags .ms-gate, #ui .ms-flags .ms-gate .ms-icon, #ui .ms-flags .ms-behind { color: #ffd36f }
+#ui .ms-hint { max-width: 55vw; white-space: normal; text-align: center; text-wrap: balance }
+#ui [data-minimal] :is(.ms-objective,.ms-draft,.ms-clock,.ms-gap,.ms-speed,.ms-gain,.ms-clean,.ms-split),
+#ui:has([data-minimal].ms-on) .ms-toolbar button:not([data-ui=pause]) { display: none }
+@media (max-width:540px) {
+  #ui .ms-flags { top: calc(var(--top) + var(--square) + 39px); font-size: 12px }
+  #ui .ms-flags > div { padding: .4em .5em }
+  #ui .ms-clean { top: calc(var(--top) + var(--square) + 108px); bottom: auto; font-size: 14px }
+  #ui .ms-gap { font-size: 12px }
+  #ui .ms-stage strong { font-size: 12px }
+  #ui .ms-sector { flex-direction: column; gap: .52em; padding: .42em .75em .65em; width: min(48vw,220px); font-size: 12px }
+  #ui .ms-stage { width: 100% }
+  #ui .ms-stage b { display: block }
+  #ui .ms-track { width: 100%; flex: none }
+  #ui .ms-flags { top: calc(var(--top) + var(--square) + 58px) }
+  #ui .ms-hint { font-size: 13px; padding: .46em .68em }
+}
+@media (max-width:730px) and (orientation:portrait) {
+  #ui [data-touch] .ms-hint, #ui [data-touch] .ms-clean {
+    top: auto;
+    bottom: calc(var(--bottom) + 5.4em);
+    left: var(--left);
+    translate: none;
+    max-width: min(45vw,calc(100vw - 92px - var(--margin) - var(--left)));
+  }
+  #ui [data-touch][data-left] .ms-hint, #ui [data-touch][data-left] .ms-clean {
+    right: var(--right);
+    left: auto;
+  }
+}
+@media (min-width:541px) and (max-width:730px) and (orientation:landscape) {
+  #ui .ms-flags { font-size: 12px }
+  #ui .ms-sector { left: 46%; font-size: 12px }
+  #ui .ms-gain { display:none }
+  #ui .ms-clean { font-size: 13px; bottom: var(--bottom); top: auto }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  #ui .ms-pedals { gap: 12px; --size: 56px }
+  #ui [data-large] .ms-pedals { --size: 68px }
+  #ui .ms-hint { max-width: 48vw; bottom: var(--bottom); font-size: 13px }
+  #ui .ms-clean { font-size: 13px }
+  #ui .ms-flags { font-size: 12px }
+}
+@media (min-width:541px) and (max-aspect-ratio:6/5) {
+  #ui .ms-flags { top: calc(var(--top) + var(--square) + 80px) }
+}
+#ui .ms-button.ms-training {
+  position: absolute;
+  left: var(--left);
+  top: calc(var(--top) + var(--rank) + max(40px,48 * var(--u)));
+  min-width: max(88px,104 * var(--u));
+  color: var(--ice);
+  border-color: #8aeaff;
+}
+#ui [data-minimal] .ms-training { display: none }
+@media(max-height:400px) and (orientation:landscape) {
+  #ui [data-left] .ms-training { left: calc(var(--left) + 102px); top: calc(var(--top) + var(--square) + 10px) }
+}

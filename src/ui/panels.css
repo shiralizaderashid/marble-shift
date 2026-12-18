@@ -1,0 +1,467 @@
+#ui .ms-shade {
+  background: radial-gradient(ellipse at center, #07183068, #020b21ad);
+  pointer-events: auto;
+}
+#ui .ms-panels {
+  display: grid;
+  place-items: center;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+#ui .ms-card {
+  --span: 435;
+  width: min(100%, var(--span) * var(--u));
+  padding: 0;
+  pointer-events: auto;
+  outline: none;
+  border-radius: max(17px, 22 * var(--u));
+  overflow: hidden;
+  border: 2px solid #8ab5db;
+  background: linear-gradient(156deg, #1a3863 0%, #11294e 44%, #071731 90%);
+  box-shadow: 0 0 0 3px #061630, 0 7px 0 2px #020b1d, 0 1.2em 2em #020d2066;
+  animation: ms-in var(--fade) both;
+}
+@keyframes ms-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes ms-out { from { opacity: 1 } to { opacity: 0 } }
+#ui.ms-results .ms-shade.ms-on { transition-duration: .6s, 0s }
+#ui.ms-results .ms-panels.ms-on { transition-duration: .38s, 0s }
+#ui.ms-results .ms-hud:not(.ms-on) { transition: opacity .32s, visibility 0s .32s }
+/* Start only once the podium has cleared, even if the result is already mounted. */
+#ui.ms-results:not(.ms-calm) .ms-panels:not(:has(.ms-arena)) .ms-card-finish:not(.ms-out) {
+  animation: ms-result-in .55s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes ms-result-in {
+  from { opacity: 0; transform: translateY(min(2vh,16px)) scale(.982) }
+  to { opacity: 1; transform: none }
+}
+#ui .ms-card.ms-out { animation: ms-out var(--fade) both }
+#ui .ms-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: max(56px, 74 * var(--u));
+  padding: .4em calc(var(--square) + 1em);
+  background: linear-gradient(165deg, #264876, #12315a 60%);
+  border-bottom: 2px solid #2ac6eb;
+  box-shadow: inset 0 2px 0 #c5e8ff47, 0 3px 0 #081938b0;
+}
+#ui .ms-head h2 {
+  font: italic 900 max(19px, 26 * var(--u))/1.08 Shift, "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  color: var(--white);
+  text-shadow: 0 3px 0 #011638;
+}
+#ui .ms-head .ms-square {
+  position: absolute;
+  right: .4em;
+  color: var(--ice);
+  background: #061e40c9;
+  border: 1px solid #45638c;
+  box-shadow: inset 0 -2px 0 #020d28;
+  font-size: 1em;
+}
+#ui .ms-body {
+  display: grid;
+  gap: max(12px, var(--u) * 16);
+  padding: max(17px, var(--u) * 24) max(14px, var(--u) * 22) max(22px, var(--u) * 28);
+}
+#ui .ms-body .ms-button { min-height: max(44px, 54 * var(--u)) }
+#ui .ms-body .ms-button.ms-gold { font-size: 1.17em }
+#ui .ms-body .ms-row > .ms-button:not(.ms-square) { flex: 1 }
+#ui .ms-card-settings { --span: 513 }
+#ui .ms-body .ms-pref {
+  justify-content: flex-start;
+  text-transform: none;
+  font-style: normal;
+  font-weight: 700;
+  padding: 0 1em;
+}
+#ui .ms-pref > .ms-icon:first-child, #ui .ms-volume .ms-icon { color: var(--ice) }
+#ui .ms-pref > span { margin-right: auto }
+#ui .ms-pref b { color: var(--gold); font-size: .93em }
+#ui .ms-pref .ms-toggle {
+  position: relative;
+  margin-left: auto;
+  width: 2.85em;
+  height: 1.5em;
+  border: 1px solid #7090b7;
+  border-radius: .9em;
+  background: #0a1e39;
+  box-shadow: inset 0 2px 3px #030f2866;
+  flex: none;
+}
+#ui .ms-toggle::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(#fbfdff,#89a4ca);
+  border-radius: 50%;
+  width: 1.14em;
+  height: 1.14em;
+  left: .13em;
+  top: 50%;
+  translate: 0 -50%;
+  box-shadow: 0 2px 3px #08152e99;
+}
+#ui .ms-pref[aria-pressed="true"] .ms-toggle { background: #00bbd7; border-color: #80f5fe }
+#ui .ms-pref[aria-pressed="true"] .ms-toggle::after { left: auto; right: .13em; background: linear-gradient(#fff,#e0f6ff) }
+#ui .ms-volume { display: block; width: 100%; font-size: 1.1em }
+#ui .ms-volume > span { display: flex; align-items: center; gap: .6em; font-weight: 750 }
+#ui .ms-volume output { margin-left: auto; color: var(--gold); font-style: italic; font-weight: 850 }
+#ui .ms-volume input {
+  width: 100%;
+  height: 44px;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  margin: .26em 0 0;
+  --meter: linear-gradient(to right, #13c1ec, #70f9ff var(--fill), #0a1b37 var(--fill));
+}
+#ui .ms-volume input::-webkit-slider-runnable-track {
+  height: 14px;
+  background: var(--meter);
+  box-shadow: 0 0 0 2px #040f25, inset 0 2px 4px #0514268c;
+  border: 1px solid #5c7c9e;
+  border-radius: 10px;
+}
+#ui .ms-volume input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  margin-top: -7.5px;
+  border: 2px solid #ffefa1;
+  box-shadow: 0 0 0 2px #061a36, 0 4px 0 #07152b;
+  background: linear-gradient(#ffe65b, #ff9605);
+}
+#ui .ms-volume input::-moz-range-track { height: 14px; background: var(--meter); border-radius: 8px }
+#ui .ms-volume input::-moz-range-thumb { width: 27px; height: 27px; border-radius: 50%; background: var(--gold); border: 2px solid #ffefa1 }
+#ui .ms-card-language { --span: 660 }
+#ui .ms-card-language .ms-body {
+  grid-template-columns: repeat(3, 1fr);
+  gap: max(9px, 12 * var(--u));
+}
+#ui .ms-card-language .ms-language {
+  min-height: max(44px, 47 * var(--u));
+  font-style: normal;
+  font-size: .94em;
+  text-transform: none;
+  font-weight: 750;
+  letter-spacing: normal;
+}
+#ui .ms-language[aria-pressed=true] {
+  background: linear-gradient(140deg, #16547a, #006388);
+  box-shadow: 0 0 0 2px var(--ice), 0 0 12px #26d3fb75, inset 0 0 10px #94faff40;
+  border-color: #adf4ff;
+}
+#ui .ms-card-help { --span: 530 }
+#ui .ms-tips { display: grid; gap: 1.04em; padding-bottom: .35em }
+#ui .ms-how { display: flex; gap: .85em; align-items: center; line-height: 1.35 }
+#ui .ms-how .ms-icon { width: 1.65em; height: 1.65em; color: var(--ice) }
+#ui .ms-how:first-child .ms-icon, #ui .ms-how:last-child .ms-icon { color: var(--gold) }
+#ui .ms-card-finish { --span: 560 }
+#ui .ms-card-finish .ms-head { padding-inline: 1em }
+#ui .ms-podium {
+  display: flex; justify-content: center; align-items: center; gap: 1.15em;
+  padding: .2em .8em;
+  background: radial-gradient(ellipse at center, #315989, transparent 68%);
+}
+#ui .ms-podium img { width: 5em; height: 5em; object-fit: contain; filter: drop-shadow(0 .35em .4em #071630cf) }
+#ui .ms-podium b {
+  font-size: 3.35em; font-style: italic; font-weight: 900; color: var(--white);
+  text-shadow: 0 4px 0 #031532, 0 .15em .2em #04122c80;
+}
+#ui .ms-podium[data-place="1"] b { color: var(--gold) }
+#ui .ms-podium b small { font-size: .45em; color: #b5cbea }
+#ui .ms-podium strong {
+  border-radius: 3em; padding: .4em .63em; background: #081d3d; display: flex; align-items: center; gap: .16em;
+  color: var(--gold); font-size: 1.05em; font-weight: 850; font-style: italic;
+}
+#ui .ms-times {
+  display: grid; grid-template-columns: 1fr 1fr; width: 100%;
+  border: 1px solid #315981; border-radius: .84em;
+  padding: .78em .14em; box-shadow: inset 0 3px 5px #00102159; background: #091e3d;
+}
+#ui .ms-times > div {
+  display: grid; gap: .2em; min-width: 0;
+  text-align: center; color: var(--faint); font-weight: 620; font-size: .91em;
+}
+#ui .ms-times > div + div { border-left: 1px solid #436894 }
+#ui .ms-times b { font-size: 1.5em; font-weight: 850; font-style: italic; color: var(--white) }
+#ui .ms-times > div + div b { color: var(--ice) }
+#ui .ms-prizes { display: inline-flex; align-items: center }
+#ui .ms-prizes img + img { margin-left: -.67em }
+#ui .ms-prize img { width: 2.1em; height: 2.1em; object-fit: contain }
+@media (max-aspect-ratio: 1/1) {
+  #ui .ms-card-language .ms-body { grid-template-columns: repeat(2, 1fr) }
+  #ui .ms-card-language { width: min(100%, 470 * var(--u)) }
+}
+@media (max-width: 395px) {
+  #ui .ms-card { width: min(100%, 440px) }
+  #ui .ms-podium { padding-inline: 0; gap: .75em }
+  #ui .ms-podium b { font-size: 3em }
+  #ui .ms-podium img { width: 4.2em; height: 4.2em }
+  #ui .ms-body { padding-inline: 12px }
+  #ui .ms-body .ms-button.ms-gold { font-size: 15px }
+}
+@media (max-height: 630px) and (orientation: landscape) {
+  #ui .ms-card-language, #ui .ms-card-finish, #ui .ms-card-help { --span: 785 }
+  #ui .ms-card .ms-body { gap: 10px; padding: 14px 16px 18px }
+  #ui .ms-card-language .ms-body { grid-template-columns: repeat(3, 1fr) }
+  #ui .ms-tips { grid-template-columns: 1fr 1fr; gap: .75em 1.5em; padding: .4em 0 }
+}
+@media (max-height: 380px) {
+  #ui .ms-card .ms-head { min-height: 50px }
+  #ui .ms-card .ms-body { padding: 9px 12px 13px; gap: 9px }
+  #ui .ms-card-language .ms-language { font-size: .91em }
+  #ui .ms-card-language .ms-body { grid-template-columns: repeat(4, 1fr) }
+}
+@media (max-height: 380px) and (min-width: 540px) {
+  #ui .ms-card-settings { --span: 725 }
+  #ui .ms-card-settings .ms-body { grid-template-columns: 1fr 1fr }
+  #ui .ms-card-settings .ms-button { font-size: .94em; padding-inline: .7em; gap: .35em }
+}
+@media (max-width: 539px) and (max-height: 490px) {
+  #ui .ms-card-language .ms-body { grid-template-columns: repeat(3, 1fr); padding: 10px 8px 14px; gap: 8px }
+  #ui .ms-card-language .ms-language { font-size: 12px; padding-inline: 2px }
+  #ui .ms-card .ms-head { min-height: 48px }
+  #ui .ms-card .ms-head h2 { font-size: 17px }
+  #ui .ms-card-help .ms-tips { gap: .7em; font-size: 13px }
+}
+@media (max-width: 539px) and (max-height: 340px) {
+  #ui .ms-card-language .ms-language { min-height: 40px; font-size: 11px }
+  #ui .ms-card-language .ms-body { gap: 6px }
+}
+/* Keep dialog headings and primary actions fixed even on short devices. */
+#ui .ms-panels { grid-template: minmax(0,1fr) / minmax(0,1fr); padding-bottom: max(14px,env(safe-area-inset-bottom)) }
+#ui .ms-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 100%;
+  overflow-wrap: anywhere;
+}
+#ui .ms-card .ms-head, #ui .ms-footer { flex: none }
+#ui .ms-card .ms-head { padding-inline: calc(var(--square) + .7em) }
+#ui .ms-card-finish .ms-head { padding-inline: 1em }
+#ui .ms-card .ms-body {
+  overflow-y: auto;
+  grid-auto-rows: max-content;
+  grid-auto-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #5b90b8 #0a2143;
+  scroll-padding: .7em;
+}
+#ui .ms-card .ms-body button { touch-action: pan-y }
+#ui .ms-card :is(.ms-label, .ms-head h2) { white-space: normal; overflow-wrap: anywhere }
+#ui .ms-card .ms-pref { text-align: left }
+#ui .ms-footer {
+  display: grid;
+  padding: .76em 1.1em 1.16em;
+  background: #091c37;
+  border-top: 1px solid #3a587c;
+}
+#ui .ms-footer .ms-row > .ms-button:not(.ms-square) { flex: 1 }
+#ui .ms-footer .ms-gold { min-height: max(44px,56 * var(--u)); font-size: 1.09em }
+#ui .ms-ruler { height: .62em; margin: -.25em auto 0; border-inline: 2px solid var(--gold); display: grid; align-items: center }
+#ui .ms-ruler::before { content: ''; border-top: 1px dashed var(--gold) }
+#ui .ms-calibration { text-align: center; color: var(--gold); grid-column: 1 / -1 }
+#ui .ms-points { display: grid; gap: .49em; color: var(--faint) }
+#ui .ms-points select {
+  font: inherit;
+  width: 100%;
+  min-height: var(--square);
+  border-radius: .6em;
+  color: var(--white);
+  padding-inline: .7em;
+  border: 2px solid var(--ice);
+  background: #14335b;
+}
+#ui .ms-schedule { line-height: 1.45; text-align: center; color: var(--gold) }
+#ui .ms-card-tasks, #ui .ms-card-controls { --span: 530 }
+#ui .ms-body .ms-option {
+  --accent: #74edff;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  text-align: left;
+  min-width: 0;
+  border-radius: .88em;
+  padding: .81em .78em;
+  border: 1px solid #4e739d;
+  background: linear-gradient(150deg, #254572, #10284d);
+  box-shadow: 0 3px 0 #06172d, inset 0 1px 0 #86aee452;
+}
+#ui .ms-option[data-accent=fire] { --accent: #ff9976 }
+#ui .ms-option[data-accent=coast] { --accent: #4cf1c3 }
+#ui .ms-option[data-accent=desert] { --accent: #ffd55d }
+#ui .ms-option[data-accent=wood] { --accent: #ffc28b }
+#ui .ms-option i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #0a203c;
+  width: 2.5em;
+  height: 2.5em;
+  border: 1px solid #7a9bc366;
+}
+#ui .ms-option i .ms-icon { width: 1.55em; height: 1.55em }
+#ui .ms-option span { display: grid; gap: .21em; flex: 1; min-width: 0 }
+#ui .ms-option strong { text-transform: uppercase; font-weight: 900; font-style: italic; letter-spacing: .02em }
+#ui .ms-option small { font-size: max(12px, .86em); color: #c7dbee; line-height: 1.26 }
+#ui .ms-option b { color: var(--gold); font-style: italic; white-space: nowrap }
+#ui .ms-option > .ms-icon { color: var(--accent); width: 1.05em }
+#ui .ms-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: linear-gradient(130deg,#2b5781,#0a4165);
+  box-shadow: 0 0 0 1px var(--accent), 0 4px 0 #06172d, inset 0 0 1em #4ddcfa36;
+}
+#ui .ms-option[aria-pressed="true"] i { background: var(--accent); color: var(--ink) }
+#ui .ms-option[aria-pressed="true"] > .ms-icon { stroke-width: 4 }
+#ui .ms-tips .ms-how:nth-child(4) .ms-icon, #ui .ms-tips .ms-how:nth-child(6) .ms-icon { color: #ffaf85 }
+#ui .ms-card-finish .ms-body { align-items: center; gap: .69em; padding-block: .8em 1.2em }
+#ui .ms-card-finish .ms-row { font-size: .92em }
+#ui .ms-prize, #ui .ms-prize > span, #ui .ms-stat, #ui .ms-stat b, #ui .ms-entry {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+}
+#ui .ms-body .ms-prize {
+  min-height: 44px;
+  justify-content: center;
+  border-block: 1px solid #81b6ef47;
+  color: #ffe096;
+  padding: .27em .13em;
+  font-weight: 800;
+  flex-wrap: wrap;
+}
+#ui .ms-prize > span:nth-last-child(2) { margin-left: auto }
+#ui .ms-prize > svg { flex: none }
+#ui .ms-prize > .ms-reward { min-width: 0; flex: 1; justify-content: flex-start }
+#ui .ms-stat img, #ui .ms-entry img { width: 1.7em; height: 1.7em; object-fit: contain }
+#ui .ms-stats {
+  display: grid;
+  gap: .38em;
+  background: #06162c80;
+  padding: .67em .88em;
+  border-radius: .8em;
+  border: 1px solid #5578a061;
+  color: #c0d6ed;
+}
+#ui .ms-stats h3 { margin: 0 0 .25em; font-style: italic; font-size: 1em; color: var(--gold); text-transform: uppercase }
+#ui .ms-stat { min-height: 1.78em }
+#ui .ms-stat .ms-icon { color: var(--ice) }
+#ui .ms-stat b { margin-left: auto; color: white; font-weight: 850; font-style: italic; white-space: nowrap }
+#ui .ms-times > div { overflow-wrap: anywhere }
+#ui .ms-times b { font-size: 1.36em }
+#ui .ms-summary { color: var(--gold) }
+#ui .ms-qualify { color: var(--gold); text-align: center; line-height: 1.3 }
+#ui .ms-card-standings { --span: 620 }
+#ui .ms-table { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(6,1fr); grid-auto-flow: column; gap: .3em }
+#ui .ms-entry { padding: .36em .54em; background: #071a35; border-radius: .46em }
+#ui .ms-entry b { flex: 0 0 1.5em; white-space: nowrap; text-align: center; color: var(--ice) }
+#ui .ms-entry span { color: var(--faint) }
+#ui .ms-entry strong { color: var(--gold); margin-left: auto }
+#ui .ms-entry[data-me=true] { box-shadow: inset 0 0 0 1px var(--ice); background: #174266 }
+@media(max-width:620px) {
+  #ui .ms-body .ms-option { padding-block: .57em }
+}
+@media(max-width:440px) {
+  #ui .ms-card .ms-head h2 { font-size: 17px }
+  #ui .ms-option { font-size: 13px }
+  #ui .ms-entry { font-size: 13px }
+  #ui .ms-body .ms-prize { font-size: 12px; gap: .32em; flex-wrap: nowrap }
+  #ui .ms-prize > svg { display: none }
+}
+@media(max-height:600px) and (orientation:landscape) {
+  #ui .ms-card-settings, #ui .ms-card-controls, #ui .ms-card-pause, #ui .ms-card-details { --span: 860 }
+  #ui .ms-card-settings .ms-body, #ui .ms-card-controls .ms-body, #ui .ms-card-pause .ms-body,
+  #ui .ms-card-finish .ms-body, #ui .ms-card-details .ms-body { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center }
+  #ui .ms-card-pause .ms-stats { grid-row: span 2 }
+  #ui .ms-head h2 { font-size: 17px }
+  #ui .ms-footer { padding-block: 8px 12px }
+  #ui .ms-card .ms-head { min-height: 50px }
+  #ui .ms-card .ms-body { padding: 10px 13px 14px; gap: 10px }
+  #ui .ms-card-finish .ms-podium { gap: .58em }
+  #ui .ms-body .ms-podium b { font-size: 2.4em }
+  #ui .ms-body .ms-podium img { width: 3.25em; height: 3.25em }
+  #ui .ms-card-finish .ms-row { font-size: 12px }
+  #ui .ms-podium { grid-row: auto; grid-column: auto }
+  #ui .ms-card .ms-body .ms-button { padding-inline: .52em }
+  #ui .ms-stat { font-size: 13px }
+  #ui .ms-card .ms-times { padding-block: .47em }
+  #ui .ms-card-controls .ms-volume { font-size: .97em }
+}
+@media(max-height:380px) and (min-width:540px) {
+  #ui .ms-tips { grid-template-columns: repeat(3,minmax(0,1fr)); font-size: 12px; gap: .66em 1em }
+  #ui .ms-how { gap: .48em }
+  #ui .ms-card-controls .ms-body { gap: 8px; padding-top: 6px }
+  #ui .ms-card-controls .ms-volume input { height: 33px; margin-top: 0 }
+  #ui .ms-card-controls .ms-button { font-size: 12px }
+  #ui .ms-card-standings .ms-entry { padding: .11em .65em; font-size: 12px }
+}
+/* A cup result has an extra points row. Use two columns where the viewport permits. */
+@media (min-width: 740px) {
+  #ui .ms-card-finish:has(.ms-summary) { --span: 835 }
+  #ui .ms-card-finish:has(.ms-summary) .ms-body {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .9em;
+  }
+  #ui .ms-card-finish:has(.ms-summary) .ms-highlights { grid-row: span 2 }
+  #ui .ms-card-finish:has(.ms-summary) .ms-qualify { grid-row: 3; grid-column: 1 }
+  #ui .ms-card-finish:has(.ms-summary) .ms-prize { grid-column: 1 / -1 }
+  #ui .ms-card-finish:has(.ms-summary) .ms-body .ms-row { grid-column: 1 / -1 }
+}
+@media(max-width: 739px) and (min-height: 481px) {
+  #ui .ms-card-finish:has(.ms-summary) .ms-body { gap: .5em; padding-block: .6em .86em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-stats { padding: .34em .7em; gap: .14em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-podium img { height: 3.7em; width: 3.7em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-times { padding-block: .5em }
+}
+@media(max-height: 599px) and (orientation:portrait) {
+  #ui .ms-card-controls .ms-body { padding-block: .85em; gap: .74em }
+  #ui .ms-card-controls .ms-volume { font-size: .98em }
+}
+@media(max-height: 420px) and (orientation:landscape) {
+  #ui .ms-card-standings { --span: 900 }
+  #ui .ms-card-standings .ms-body { gap: .36em; padding-block: .56em }
+  #ui .ms-card-standings .ms-entry { padding: .12em .44em; font-size: 12px }
+  #ui .ms-table { grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(4,1fr) }
+  #ui .ms-card-tasks { --span: 800 }
+  #ui .ms-card-tasks .ms-body { gap: .57em; padding-block: .55em .81em }
+  #ui .ms-card-tasks .ms-option { padding: .46em; font-size: .94em }
+  #ui .ms-card-tasks .ms-body:has(.ms-points) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #ui .ms-points { grid-column: 1 / -1 }
+  #ui .ms-card-controls .ms-body { gap: 7px; padding-block: 6px 10px }
+}
+@media(max-height: 480px) and (min-width: 540px) {
+  #ui .ms-card-finish:has(.ms-summary) .ms-body {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: .54em; padding-block: .52em .93em;
+  }
+  #ui .ms-card-finish:has(.ms-summary) .ms-qualify { grid-row: 3; grid-column: 1; font-size: .9em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-highlights { grid-row: span 2; padding: .42em .67em; gap: .24em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-prize { grid-column: auto; font-size: 12px; gap: .25em }
+  #ui .ms-card-finish:has(.ms-summary) .ms-body .ms-row { grid-column: auto }
+  #ui .ms-card-finish .ms-times b { font-size: 1.18em }
+  #ui .ms-card-finish .ms-podium b { font-size: 2.1em }
+  #ui .ms-card-finish .ms-podium img { width: 3em; height: 3em }
+}
+@media(max-height: 380px) and (min-width: 540px) {
+  #ui .ms-card-controls .ms-volume input { height: 31px }
+  #ui .ms-card-controls .ms-body .ms-volume { font-size: 12px }
+  #ui .ms-card-tasks .ms-body .ms-option { padding: .33em .6em }
+}
+
+@media(max-width: 380px){
+  #ui .ms-entry { gap: .24em; padding-inline: .32em }
+  #ui .ms-entry span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+}

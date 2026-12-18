@@ -1,0 +1,197 @@
+/* The panel never changes size. The awards fly back to their collection shortcut. */
+#ui .ms-card-finish {position:relative}
+#ui .ms-card-finish .ms-earned {display:flex;isolation:isolate;align-items:center;justify-content:center}
+#ui .ms-card-finish .ms-earned img {position:absolute;inset:0;transition:opacity .2s}
+#ui .ms-card-finish .ms-earned:has(img+img) {width:max(53px,3.65em);height:max(44px,3em);aspect-ratio:auto}
+#ui .ms-card-finish .ms-earned:has(img+img) img {left:10%;width:80%}
+#ui .ms-card-finish .ms-earned img:first-of-type {z-index:2}
+#ui .ms-card-finish .ms-earned img:nth-of-type(2){transform:translateX(24%) scale(.75)}
+#ui .ms-card-finish .ms-earned img:nth-of-type(3){transform:translateX(-24%) scale(.75)}
+#ui .ms-card-finish .ms-earned b {z-index:3;display:flex;align-items:center;gap:.11em}
+#ui .ms-card-finish .ms-earned .ms-icon {display:none}
+#ui .ms-card-finish .ms-earned b .ms-icon {display:block;width:1em;height:1em}
+#ui .ms-awarding:has(.ms-ceremony) .ms-earned .ms-icon {display:block;z-index:1;color:#ffdb70}
+#ui .ms-awarding .ms-body > [inert] {visibility:hidden}
+#ui .ms-awarding:has(.ms-retiring:not([data-follow])) .ms-body > [inert] {visibility:visible;animation:ms-in .32s .1s both}
+#ui .ms-awarding:has(.ms-retiring:not([data-follow])) .ms-recap {animation:ms-out .12s both}
+#ui .ms-awarding .ms-recap:not([hidden]) {position:absolute;display:flex;gap:.5em;align-items:center;justify-content:center;font:italic 900 1.3em Shift,sans-serif;color:#ffdc80}
+#ui .ms-awarding .ms-recap .ms-icon {color:#80eaff}
+#ui .ms-awarding:has(.ms-ceremony) .ms-earned img, #ui .ms-awarding:has(.ms-ceremony) .ms-earned b {opacity:0}
+#ui .ms-awarding:has(.ms-ceremony) .ms-earned:after {content:'';position:absolute;height:88%;aspect-ratio:1;border-radius:50%;border:2px solid #fdd783;box-shadow:0 0 1em #feb83266,inset 0 0 1em #feb83244;background:#0c1d39}
+#ui :is(.ms-ceremony,.ms-unlock) {
+  position:absolute;inset:0 0 auto;z-index:4;container-type:size;isolation:isolate;
+  color:#ffe9ad;pointer-events:auto;border-bottom:2px solid #ffc852;
+  background:#081731;overflow:hidden;
+}
+#ui .ms-ceremony:before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(#030c26c7,#090d2530 42%,#040d24a6 70%,#061027 100%),
+    url(../../assets/gallery/hall.webp) center 49% / cover;
+}
+#ui .ms-ceremony:after {
+  content:'';position:absolute;inset:auto 0 0;height:12%;pointer-events:none;
+  background:linear-gradient(transparent,#040b204d);
+}
+#ui .ms-rays, #ui .ms-burst {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ui .ms-rays {
+  background:radial-gradient(ellipse at 50% 53%,#fff9b7 0%,#ffbf4b99 21%,#da710f30 48%,transparent 73%);
+}
+#ui .ms-rays:before {
+  content:'';position:absolute;width:148cqmax;aspect-ratio:1;left:50%;top:53%;
+  background:repeating-conic-gradient(#ffdd7845 0deg,transparent 5deg 11deg,#fff5bb4f 12deg,transparent 15deg 21deg);
+  transform:translate(-50%,-50%);
+  mask-image:radial-gradient(black 4%,transparent 51%);
+}
+#ui .ms-insignia {
+  position:absolute;inset:4% 11% auto;height:20%;display:flex;align-items:center;justify-content:center;
+  text-transform:uppercase;text-align:center;font:italic 950 clamp(15px, min(6cqw,9cqh),64px)/1 Shift,sans-serif;
+  filter:drop-shadow(0 .12em .08em #180703cc);
+}
+#ui .ms-insignia:before, #ui .ms-insignia:after {
+  content:'';position:absolute;inset:1% 0;clip-path:polygon(0 9%,50% 0,100% 9%,96% 50%,100% 91%,50% 100%,0 91%,4% 50%);
+  background:linear-gradient(160deg,#ae580f,#fff4aa 14%,#fac54b 35%,#fffee1 57%,#c06308 92%,#ffcf40);
+}
+#ui .ms-insignia:after {inset:5% 1%;background:linear-gradient(#3d5486,#162857 48%,#071639 52%,#182d54)}
+#ui .ms-insignia span {z-index:1;padding:0 7%;color:#ffec94;text-shadow:0 .08em #713707,0 .14em #04091f}
+#ui :is(.ms-ceremony,.ms-unlock) .ms-dismiss {
+  position:absolute;top:1.5%;right:1%;display:grid;place-items:center;min-width:44px;min-height:44px;
+  color:white;filter:drop-shadow(0 2px 3px #050921);
+}
+#ui .ms-honors {
+  position:absolute;inset:24% 4% 3%;display:grid;gap:1.35cqw;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr))
+}
+#ui .ms-ceremony .ms-honor {
+  position:relative;display:grid;place-items:center;grid-template-rows:73% 27%;
+  min-width:0;min-height:0;overflow:visible;container-type:size;
+}
+#ui .ms-coin {
+  display:block;position:relative;width:min(90cqw,66cqh);aspect-ratio:1;
+  transform-style:preserve-3d;border-radius:50%;
+  box-shadow:0 2cqh 3cqh #19040bd1,0 0 5cqh #ffbd327a;
+}
+#ui .ms-seal, #ui .ms-obverse {
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  backface-visibility:hidden;display:grid;place-items:center;
+}
+#ui .ms-seal {
+  visibility:hidden;color:#ffe6a0;border:.25em solid #edb340;
+  background:repeating-conic-gradient(#17468435 0deg 4deg,transparent 4deg 8deg),radial-gradient(#204a87,#08142e 68%);
+  box-shadow:inset 0 0 0 .23em #1a0d16,inset 0 0 0 .3em #d89131,inset 0 0 2em #ffb52b66;
+}
+#ui .ms-padlock {
+  display:block;position:relative;width:54%;aspect-ratio:.84;
+  filter:drop-shadow(0 .13em .1em #01091fc9) drop-shadow(0 0 .3em #ffcf6544)
+}
+#ui .ms-padlock .ms-lockbody {position:absolute;inset:auto 0 0;width:100%}
+#ui .ms-padlock .ms-shackle {position:absolute;top:0;left:14%;width:72%;transform-origin:11% 93%}
+#ui:not(.ms-calm) .ms-padlock {
+  animation:ms-key-turn .53s calc(var(--delay) - .53s) both;
+}
+#ui:not(.ms-calm) .ms-shackle {
+  animation:ms-spring-open .34s calc(var(--delay) - .34s) both;
+}
+#ui:not(.ms-calm) .ms-padlock:after {
+  content:'';position:absolute;top:30%;right:-8%;width:38%;aspect-ratio:1;
+  background:#fffedd;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);
+  animation:ms-key-spark .29s calc(var(--delay) - .29s) both;
+}
+@keyframes ms-key-turn {
+  0% {transform:none}
+  19% {transform:rotate(6deg)}
+  38% {transform:rotate(-6deg) scale(.93)}
+  65% {transform:rotate(4deg) scale(1.09)}
+  to {transform:scale(1)}
+}
+@keyframes ms-spring-open {
+  0% {transform:none}
+  35% {transform:translateY(-9%) rotate(-31deg)}
+  68% {transform:rotate(-20deg)}
+  to {transform:rotate(-24deg)}
+}
+@keyframes ms-key-spark {
+  from{transform:scale(0) rotate(-25deg)}
+  36%{transform:scale(1.24)}
+  to{transform:scale(0) rotate(45deg)}
+}
+#ui:not(.ms-calm) .ms-ceremony .ms-seal {animation:ms-back var(--delay) step-end both}
+#ui:not(.ms-calm) .ms-ceremony .ms-obverse {animation:ms-front var(--delay) step-end both}
+@keyframes ms-back {from{visibility:visible}to{visibility:hidden}}
+@keyframes ms-front {from{visibility:hidden}to{visibility:visible}}
+#ui .ms-obverse img {width:100%;height:100%;object-fit:contain}
+#ui .ms-honor strong {
+  position:relative;align-self:start;display:block;max-width:100%;padding:.23em 0;
+  font:italic 950 clamp(12px,min(14cqh,8.7cqw),52px)/1.04 Shift,sans-serif;
+  text-transform:uppercase;color:#fff8de;text-align:center;overflow-wrap:anywhere;
+  text-shadow:0 .08em #472308,0 .14em #140c21,0 0 .35em #02081b;
+  filter:drop-shadow(0 1px 2px #070d2b);
+}
+#ui .ms-ceremony[data-count="1"] strong {font-size:clamp(15px,min(11cqh,7cqw),55px)}
+#ui .ms-ceremony[data-count="1"] .ms-coin {width:min(84cqw,69cqh)}
+#ui .ms-ceremony:is([data-count="2"],[data-count="3"]) .ms-honor {grid-template-rows:67% 33%}
+#ui .ms-ceremony:is([data-count="2"],[data-count="3"]) .ms-coin {align-self:end;width:min(95cqw,63cqh);margin-bottom:2.2cqh}
+#ui .ms-burst i {
+  position:absolute;left:50%;top:51%;width:1.18cqw;aspect-ratio:.48;background:#fff8b3;opacity:0;
+  clip-path:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%);
+}
+#ui .ms-burst i:nth-child(3n){background:#ffd242;aspect-ratio:.62;clip-path:none}
+#ui .ms-burst i:nth-child(4n){background:#96f5ff}
+#ui .ms-ceremony[data-wide] .ms-honors{inset:26% 5% 4%}
+#ui .ms-ceremony[data-wide] .ms-honor{display:flex;justify-content:center;gap:2cqw}
+#ui .ms-ceremony[data-wide] .ms-coin{width:min(43cqw,85cqh);flex:none}
+#ui .ms-ceremony[data-wide] .ms-honors .ms-honor .ms-coin{align-self:center;margin:0;width:min(43cqw,85cqh)}
+#ui .ms-ceremony[data-wide] strong{align-self:center;font-size:clamp(13px,min(20cqh,7.6cqw),36px);max-width:53%;text-wrap:balance}
+#ui .ms-ceremony[data-wide] .ms-insignia{inset:3% 24% auto;height:23%}
+#ui .ms-ceremony[data-wide] .ms-honors{background:radial-gradient(ellipse at 50% 48%,#020d28aa,#020d2844 75%,transparent)}
+#ui .ms-ceremony:not(:is([data-count="1"],[data-count="2"],[data-count="3"])) .ms-honors {display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0}
+#ui .ms-ceremony:not(:is([data-count="1"],[data-count="2"],[data-count="3"])) .ms-honor {width:calc(100% / var(--cols));height:50%}
+@container (aspect-ratio < 1.18) {
+ #ui .ms-ceremony[data-count="3"] .ms-honors {display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0}
+ #ui .ms-ceremony[data-count="3"] .ms-honor {width:50%;height:50%}
+ #ui .ms-ceremony[data-count="3"] .ms-honor strong {font-size:clamp(13px,min(11cqh,9.5cqw),36px)}
+}
+#ui:not(.ms-calm) .ms-ceremony .ms-coin {
+  animation:ms-unlock 1.34s calc(var(--delay) - .905s) cubic-bezier(.22,.6,.23,1) both;
+}
+#ui:not(.ms-calm) .ms-ceremony .ms-honor strong {animation:ms-title .34s calc(var(--delay) + .09s) both}
+#ui:not(.ms-calm) .ms-ceremony .ms-insignia {animation:ms-title .42s .12s both}
+#ui:not(.ms-calm) .ms-ceremony .ms-obverse:after{
+  content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 34%,#fffad89c 48%,transparent 60%);
+  animation:ms-polish .69s calc(var(--delay) + .25s) both;
+}
+#ui:not(.ms-calm) .ms-ceremony .ms-rays {animation:ms-bloom 1.9s both}
+#ui:not(.ms-calm) .ms-honor .ms-coin:after {
+  content:'';position:absolute;inset:1%;border-radius:50%;border:.14em solid #ffefbd;
+  box-shadow:0 0 .8em #ffe77d,inset 0 0 .8em #ffbf36;
+  animation:ms-halo .59s calc(var(--delay) + 85ms) both;
+}
+#ui:not(.ms-calm) .ms-ceremony .ms-honor:before {
+  content:'';position:absolute;inset:-3% -12% 26%;
+  background:repeating-conic-gradient(from 12deg,#fff6bfed 0deg,transparent 7deg 16deg),radial-gradient(#fff0ac 40%,#ffbc3e);
+  mask-image:radial-gradient(ellipse closest-side,#000 49%,transparent);
+  pointer-events:none;animation:ms-goldburst .94s calc(var(--delay) - 40ms) both;
+}
+#ui:not(.ms-calm) .ms-ceremony[data-wide] .ms-honor:before {inset:-30% 42% -30% -13%}
+#ui:not(.ms-calm) .ms-ceremony .ms-rays:before{animation:ms-spin 6s linear both}
+#ui:not(.ms-calm) .ms-burst i{animation:ms-spark 1.12s calc(var(--strike) + var(--lag)) both}
+#ui .ms-ceremony.ms-retiring {overflow:visible;pointer-events:none;background:transparent;border-color:transparent}
+#ui .ms-ceremony.ms-retiring[data-follow] {background:#06142f}
+#ui .ms-retiring .ms-honor {pointer-events:none}
+#ui .ms-retiring :is(strong,.ms-burst,.ms-insignia,.ms-rays,.ms-dismiss),#ui .ms-retiring:before,#ui .ms-retiring:after {animation:ms-out .3s both!important}
+@keyframes ms-unlock {
+  0%{transform:perspective(650px) rotateY(12deg) translateY(12%) scale(.6);opacity:0}
+  22%{opacity:1;transform:perspective(650px) rotateY(-2deg) scale(.97)}
+  47%{transform:perspective(650px) rotateY(3deg) scale(.83)}
+  67.5%{transform:perspective(650px) rotateY(-89deg) scale(.93)}
+  67.6%{transform:perspective(650px) rotateY(89deg) scale(.93)}
+  82%{transform:perspective(650px) rotateY(-9deg) scale(1.07)}
+  100%{transform:perspective(650px) rotateY(0) scale(1)}
+}
+@keyframes ms-title {from {opacity:0;transform:translateY(.5em) scale(.92)} to {transform:none;opacity:1}}
+@keyframes ms-polish {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+@keyframes ms-halo {from{opacity:0;transform:scale(.89)} 23%{opacity:.95} to{opacity:0;transform:scale(1.32)}}
+@keyframes ms-goldburst {0%{opacity:0;transform:scale(.43)} 24%{opacity:.88} 100%{opacity:0;transform:scale(1.45)}}
+@keyframes ms-bloom {0%,37%{opacity:.08} 48%{opacity:.37} 67%,100%{opacity:.22}}
+@keyframes ms-spin {to{transform:translate(-50%,-50%) rotate(46deg)}}
+@keyframes ms-spark {0%{opacity:0;transform:scale(.25)} 16%{opacity:1} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(174deg)}}
+
