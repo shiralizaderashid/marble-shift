@@ -10,13 +10,13 @@
  * without editing this file — and shared room invite links automatically carry the database URL!
  */
 export const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  databaseURL: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: 'AIzaSyC3_zhCewUxRHrZTharfeE4l4CYCQ6ZkKA',
+  authDomain: 'marble-shift-mp-1238.firebaseapp.com',
+  databaseURL: 'https://marble-shift-mp-1238-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'marble-shift-mp-1238',
+  storageBucket: 'marble-shift-mp-1238.firebasestorage.app',
+  messagingSenderId: '1072718571391',
+  appId: '1:1072718571391:web:6953bf5dec2c24fd0c1c4a'
 };
 
 const STORAGE_KEY = 'ms_firebase_config_v1';
